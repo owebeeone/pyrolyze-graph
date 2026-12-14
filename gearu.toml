@@ -1,0 +1,18 @@
+[project]
+name = "pyrolyze-graph"
+branch = "main"
+remote = "origin"
+tag_prefix = "v"
+github_repo = "owebeeone/pyrolyze-graph"
+
+[python]
+version = "static"
+manifest = "pyproject.toml"
+
+[release]
+# Builds, tests against the built wheel with published dependencies only, and
+# smoke-tests fresh wheel/sdist installs. Release dependencies first.
+checks = [
+    ["uv", "run", "--no-project", "--python", "3.12", "python", "scripts/check_release.py"],
+]
+github_notes = "pyrolyze-graph {tag}"
