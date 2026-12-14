@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pyrolyze-graph"
+version = "0.1.0"
+description = "Interactive graph scenes for PyRolyze desktops"
+readme = "README.md"
+requires-python = ">=3.12"
+
+[project.optional-dependencies]
+qt6 = ["pyrolyze-qt6"]
+tk = ["pyrolyze-tk"]
+appkit = ["pyrolyze-appkit[desktop]; sys_platform == 'darwin'"]
+test = ["pytest"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
